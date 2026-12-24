@@ -82,7 +82,7 @@ let len=(24+v*v*78)*Math.min(1,W/540)*(1+.35*(1-spread));
 g.save();g.translate(x,y);g.rotate(.44*Math.sin(phi)*spread-.15);g.globalAlpha=(.23+.65*l)*(1-ease((t-3.6)/1.7))*(1-intro*.77);g.drawImage(stamps[(i/14)%4],-len/2,-len/10,len,len/5);g.restore()}}
 g.globalAlpha=(1-end)*(.45+.55*spread);glow(0,0,r*.48,'#ff984e');glow(0,0,r*.17,'#ffe6a9');
 g.scale(1,.035);glow(0,0,r*.83,'#ffb582');g.restore();
-if(intro>0){g.save();g.globalAlpha=intro;g.font='italic '+Math.min(W*.105,H*.095)+'px Georgia,serif';g.textAlign='center';g.textBaseline='middle';g.shadowColor='#210722';g.shadowBlur=14;g.fillStyle='#fff4d9';g.fillText('i love you real',w,h);g.restore()}
+if(intro>0){g.save();g.globalAlpha=intro;g.font='italic '+Math.min(W*.105,H*.095)+'px Georgia,serif';g.textAlign='center';g.textBaseline='middle';g.shadowColor='#210722';g.shadowBlur=14;g.fillStyle='#fff4d9';let lines=W<H?['i love you','in every universe']:['i love you in every universe'];let size=Math.min(W*.105,H*.095)*Math.min(1,W*.86/g.measureText(lines.at(-1)).width);g.font='italic '+size+'px Georgia,serif';lines.forEach((line,i)=>g.fillText(line,w,h+(i-(lines.length-1)/2)*size*1.14));g.restore()}
 if(t<3.45)return;
 let fade=ease((t-6.75)/.95);
 g.save();g.globalAlpha=1-fade;
